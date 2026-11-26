@@ -25,4 +25,5 @@ npm run start   # servir o build de produção
 ## Convenções
 
 - Idioma do projeto, da interface e das mensagens de commit: **português (pt-BR)**
+- Mensagens de commit seguem o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/): `tipo(escopo opcional): descrição`, com tipos como `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci` e `chore`. A descrição fica em pt-BR, em minúscula e no imperativo (ex.: `feat: adiciona contador de conteúdos`)
 - Branch principal: `main`
