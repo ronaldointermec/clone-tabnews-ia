@@ -1,46 +1,68 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { startTransition, useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 // Carrega o react-confetti sob demanda, fora do bundle inicial da página.
 const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
+const CONSULTA_MOVIMENTO_REDUZIDO = "(prefers-reduced-motion: reduce)";
+
+function assinarRedimensionamento(aoMudar) {
+  window.addEventListener("resize", aoMudar);
+  return () => window.removeEventListener("resize", aoMudar);
+}
+
+function assinarMovimentoReduzido(aoMudar) {
+  const consulta = window.matchMedia(CONSULTA_MOVIMENTO_REDUZIDO);
+  consulta.addEventListener("change", aoMudar);
+  return () => consulta.removeEventListener("change", aoMudar);
+}
+
+const lerLargura = () => window.innerWidth;
+const lerAltura = () => window.innerHeight;
+const lerMovimentoReduzido = () =>
+  window.matchMedia(CONSULTA_MOVIMENTO_REDUZIDO).matches;
+
+// No servidor não existe janela: nada é renderizado até a hidratação.
+const semValorNoServidor = () => null;
+
 export default function Confete() {
-  const [tamanho, setTamanho] = useState(null);
   const [concluido, setConcluido] = useState(false);
 
-  useEffect(() => {
-    if (concluido) return;
+  // Depois que a animação termina, desmonta o canvas e remove os listeners.
+  if (concluido) return null;
 
-    // Respeita quem prefere menos animações (e poupa CPU nesses dispositivos).
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  return <ConfeteAnimado aoConcluir={() => setConcluido(true)} />;
+}
 
-    function lerTamanho() {
-      return { largura: window.innerWidth, altura: window.innerHeight };
-    }
+function ConfeteAnimado({ aoConcluir }) {
+  const largura = useSyncExternalStore(
+    assinarRedimensionamento,
+    lerLargura,
+    semValorNoServidor,
+  );
+  const altura = useSyncExternalStore(
+    assinarRedimensionamento,
+    lerAltura,
+    semValorNoServidor,
+  );
+  const movimentoReduzido = useSyncExternalStore(
+    assinarMovimentoReduzido,
+    lerMovimentoReduzido,
+    semValorNoServidor,
+  );
 
-    // Redimensionar a janela dispara muitos eventos seguidos: marca a
-    // atualização como não urgente para não travar a interface.
-    function aoRedimensionar() {
-      startTransition(() => setTamanho(lerTamanho()));
-    }
-
-    setTamanho(lerTamanho());
-    window.addEventListener("resize", aoRedimensionar);
-    return () => window.removeEventListener("resize", aoRedimensionar);
-  }, [concluido]);
-
-  // Depois que a animação termina, desmonta o canvas e remove o listener.
-  if (!tamanho || concluido) return null;
+  // Respeita quem prefere menos animações (e poupa CPU nesses dispositivos).
+  if (largura === null || movimentoReduzido !== false) return null;
 
   return (
     <Confetti
-      width={tamanho.largura}
-      height={tamanho.altura}
+      width={largura}
+      height={altura}
       recycle={false}
       numberOfPieces={500}
-      onConfettiComplete={() => setConcluido(true)}
+      onConfettiComplete={aoConcluir}
       style={{ position: "fixed", inset: 0, pointerEvents: "none" }}
     />
   );
