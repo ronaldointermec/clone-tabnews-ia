@@ -7,7 +7,10 @@ describe("GET /", () => {
     const resposta = await fetch(`${urlBase}/`);
 
     expect(resposta.status).toBe(200);
-    expect(await resposta.text()).toContain("Em Construção");
+    // Olha só o <h1>: o <title> da página também diz "Em Construção".
+    const html = await resposta.text();
+    const titulo = html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1];
+    expect(titulo).toContain("Em Construção");
   });
 });
 
