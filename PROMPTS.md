@@ -117,3 +117,36 @@ Novos prompts são anexados automaticamente pelo hook `.claude/hooks/registrar-p
 > Cadastrei na Vercel a DATABASE_URL de um banco Postgres deo Neon para o Preview. Quanto ela existir,
 > prefira ela em vez das credenciais separadas, e adicione suporte SSL. Faça o commit e o push e quanto o deploy terminar
 > me devolve o link da rota /api/v1/status do preview
+
+### 2026-12-30 20:01
+
+> acho que já derminou o deploy de preview
+
+### 2026-12-30 20:02
+
+> abri o link e deu tudo certo
+
+### 2026-12-30 20:04
+
+> <task-notification>
+> <task-id>be1nxytb0</task-id>
+> <tool-use-id>toolu_01EqrjVN1VgJ7yPrccRrNEAG</tool-use-id>
+> <output-file>/tmp/claude-1000/-workspaces-clone-tabnews-ia/aa463315-e739-45f4-9268-af0ce5bd9fcd/tasks/be1nxytb0.output</output-file>
+> <status>completed</status>
+> <summary>Background command "for i in $(seq 1 40); do
+> dep=$(gh api "repos/{owner}/{repo}/deployments?sha=c06eace188829c51d26aebc2072ef734718ff740" --jq '.[0].id' 2&gt;/dev/null)
+> if [ -n "$dep" ]; then st=$(gh api repos/{owner}/{repo}/deployments/$dep/statuses --jq '.[0] | "\(.state) \(.environment_url)"'); echo "$st"; case "$st" in success*|failure*|error*) break;; esac; fi
+> sleep 15; done" completed (exit code 0)</summary>
+> </task-notification>
+
+### 2026-12-30 20:11
+
+> já está em produção teste a rota por favor
+
+### 2026-12-30 20:11
+
+> atualize a main e remova as outras branchs tanto local quanto remota
+
+### 2026-12-30 20:13
+
+> vaça o commit de todas as pendências na main mesmo
