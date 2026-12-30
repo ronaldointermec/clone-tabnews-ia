@@ -103,3 +103,17 @@ Novos prompts são anexados automaticamente pelo hook `.claude/hooks/registrar-p
 
 > Abre um PR com a rota retornando a versão errada do banco de propósito, e com um teste novo sem expect,
 > e acompanhe os checks.
+
+### 2026-12-30 19:19
+
+> Reverta as quebras e acompanhe os checks até ficarem verdes
+
+### 2026-12-30 19:25
+
+> abre uma pagina com a nova rota criada
+
+### 2026-12-30 19:53
+
+> Cadastrei na Vercel a DATABASE_URL de um banco Postgres deo Neon para o Preview. Quanto ela existir,
+> prefira ela em vez das credenciais separadas, e adicione suporte SSL. Faça o commit e o push e quanto o deploy terminar
+> me devolve o link da rota /api/v1/status do preview
