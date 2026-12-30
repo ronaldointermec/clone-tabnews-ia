@@ -72,3 +72,48 @@ Novos prompts são anexados automaticamente pelo hook `.claude/hooks/registrar-p
 ### 2026-12-18 16:37
 
 > sim, faça o commit e envie para o github, mas antes se consguir recuperar os prompts que usei lá pelo vs code, adicinoe eles no prompts.md tbm
+
+### 2026-12-18 16:39
+
+> faça o merge do PR
+
+### 2026-12-18 16:43
+
+> ok, estou fechando o codepasces daqui
+
+### 2026-12-18 16:43
+
+> ok
+
+### 2026-12-30 19:08
+
+> Instale o Postgres 19.0 para o banco local, rodando no Docker, com as credenciais num .env.development.
+
+### 2026-12-30 19:13
+
+> Crie a rota /api/v1/status, que deve retornar a data e a hora atual, e também a versão, o máximo
+> de conexões e as conexões abertas do banco de dados. Toda rota precisa de um teste E2E, que acessa
+> o servidor de o banco de verdade. Registre essa regra no AGENTS.md.
+
+### 2026-12-30 19:15
+
+> Adicione o plugin do Viest ao ESLint.
+
+### 2026-12-30 19:16
+
+> Abre um PR com a rota retornando a versão errada do banco de propósito, e com um teste novo sem expect,
+> e acompanhe os checks.
+
+### 2026-12-30 19:19
+
+> Reverta as quebras e acompanhe os checks até ficarem verdes
+
+### 2026-12-30 19:25
+
+> abre uma pagina com a nova rota criada
+
+### 2026-12-30 19:53
+
+> Cadastrei na Vercel a DATABASE_URL de um banco Postgres deo Neon para o Preview. Quanto ela existir,
+> prefira ela em vez das credenciais separadas, e adicione suporte SSL. Faça o commit e o push e quanto o deploy terminar
+> me devolve o link da rota /api/v1/status do preview
