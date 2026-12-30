@@ -19,3 +19,11 @@ describe("GET /api/v1/status", () => {
     expect(bancoDeDados.conexoes_abertas).toBe(1);
   });
 });
+
+describe("GET /api/v1/status com cabeçalho Accept", () => {
+  test("responde quando o cliente pede JSON", async () => {
+    await fetch(`${urlBase}/api/v1/status`, {
+      headers: { Accept: "application/json" },
+    });
+  });
+});
