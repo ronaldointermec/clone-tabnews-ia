@@ -40,8 +40,13 @@ function desligarServidor() {
 }
 
 export default async function subirServidor({ provide }) {
+  // O `next start` só carrega .env.production; os testes usam o banco local,
+  // então as credenciais de .env.development são passadas explicitamente.
+  process.loadEnvFile(".env.development");
+
   servidor = spawn("node_modules/.bin/next", ["start", "--port", PORTA], {
     detached: true,
+    env: process.env,
     stdio: "ignore",
   });
 
