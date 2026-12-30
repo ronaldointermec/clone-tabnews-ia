@@ -1,17 +1,24 @@
 import { Client } from "pg";
 
-function criarCliente() {
-  return new Client({
+function obterConfiguracao() {
+  if (process.env.DATABASE_URL) {
+    return {
+      connectionString: process.env.DATABASE_URL,
+      ssl: true,
+    };
+  }
+
+  return {
     host: process.env.POSTGRES_HOST,
     port: Number(process.env.POSTGRES_PORT),
     user: process.env.POSTGRES_USER,
     database: process.env.POSTGRES_DB,
     password: process.env.POSTGRES_PASSWORD,
-  });
+  };
 }
 
 async function query(consulta) {
-  const cliente = criarCliente();
+  const cliente = new Client(obterConfiguracao());
 
   try {
     await cliente.connect();
